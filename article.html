@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mastering Complex Animations with Framer Motion | CodeWithAswaad</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #171034;
+      color: #e0e0e0;
+    }
+
+    #particles-js {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 1;
+    }
+
+    .content { position: relative; z-index: 2; }
+
+    .navbar-custom {
+      background: linear-gradient(90deg, #0d0628 0%, #1a0b3d 100%);
+      padding: 1rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-img { 
+      width: 45px; height: 45px; border-radius: 50%; object-fit: cover;
+      border: 2px solid rgba(9,9,9,0.2);
+    }
+
+    .brand-text {
+      background: linear-gradient(90deg, #8CBF1C, #109729);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .nav-link { color: #e0e0ff; font-weight: 500; margin-left: 2rem; }
+    .nav-link:hover, .nav-link.active { color: #fff; }
+
+    .article-header {
+      background: rgba(20, 15, 45, 0.85);
+      border-bottom: 1px solid rgba(140, 191, 28, 0.2);
+    }
+
+    .hover-opacity-100 {
+      transition: opacity 0.3s ease;
+    }
+    .hover-opacity-100:hover {
+      opacity: 1 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="particles-js"></div>
+
+  <div class="content">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+      <div class="container-fluid px-4 px-lg-5">
+        <a class="navbar-brand d-flex align-items-center gap-3 text-white" href="index.html">
+          <img src="https://i.pinimg.com/736x/93/88/00/9388001c115b127a63deb2f56f65459b.jpg" alt="Logo" class="brand-img">
+          <span class="brand-text">CodeWithAswaad</span>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+          <ul class="navbar-nav align-items-center gap-4">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#project.html">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link active" href="article.html">Articles</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Article Header -->
+    <header class="article-header py-5 mt-5">
+      <div class="container py-5 text-center">
+        <div class="d-flex justify-content-center align-items-center gap-3 mb-4 text-white-50 small">
+          <span>December 29, 2025</span>
+          <span>•</span>
+          <span>8 min read</span>
+        </div>
+        <h1 class="display-3 fw-bold mb-4">
+          <span style="background: linear-gradient(90deg, #8CBF1C, #0ac92a); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Mastering Complex Animations with Framer Motion in React
+          </span>
+        </h1>
+        <p class="lead text-white opacity-80 mx-auto" style="max-width: 800px;">
+          Learn advanced techniques for creating smooth, performant animations — from scroll-triggered effects to dynamic transitions and micro-interactions that elevate your UI.
+        </p>
+      </div>
+    </header>
+
+    <!-- Article Content -->
+    <article class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="p-5 p-xl-7 rounded-4" style="background: rgba(20, 15, 45, 0.85); border: 1px solid rgba(140, 191, 28, 0.25); backdrop-filter: blur(16px);">
+              <!-- Featured Image -->
+              <img src="https://via.placeholder.com/1200x600/171034/8CBF1C?text=Framer+Motion+Animation+Example" 
+                   alt="Framer Motion Animation Example" 
+                   class="w-100 rounded-4 mb-5 shadow-lg" style="object-fit: cover; height: 500px;">
+
+              <div class="prose prose-invert prose-lg max-w-none">
+                <h2>Why Framer Motion Stands Out</h2>
+                <p>
+                  In the world of React animation libraries, Framer Motion has become the gold standard for good reason. It combines declarative syntax with powerful gesture support, layout animations, and spring physics — all while maintaining excellent performance.
+                </p>
+
+                <h2>Getting Started with Advanced Features</h2>
+                <p>
+                  Let's dive into some of the most powerful features that take your animations from basic to breathtaking...
+                </p>
+
+                <h3>Scroll-Triggered Animations</h3>
+                <p>
+                  One of Framer Motion's killer features is its seamless integration with scroll position. Using the <code>useScroll</code> and <code>useTransform</code> hooks, you can create parallax effects, fade-ins, and complex sequences triggered by user scrolling.
+                </p>
+
+                <h3>Variant Propagation & Orchestration</h3>
+                <p>
+                  The real magic happens when you combine variants with orchestration. This allows you to create complex, synchronized animations across multiple components with minimal code.
+                </p>
+
+                <h3>Gesture-Powered Interactions</h3>
+                <p>
+                  Framer Motion's gesture support (drag, hover, tap) is unparalleled. Combined with spring physics, you can create interfaces that feel truly alive and responsive.
+                </p>
+
+                <h2>Performance Best Practices</h2>
+                <p>
+                  While Framer Motion is highly optimized, there are several techniques to ensure your animations remain buttery smooth even on lower-end devices...
+                </p>
+
+                <h2>Conclusion</h2>
+                <p>
+                  Mastering Framer Motion opens up endless possibilities for creating engaging, memorable web experiences. The combination of developer-friendly API and production-ready performance makes it an essential tool in any modern React developer's toolkit.
+                </p>
+              </div>
+
+              <!-- Back to Articles -->
+              <div class="text-center mt-5 pt-5 border-top border-secondary">
+                <a href="https://dev.to/t/frontend" class="btn btn-outline-light rounded-pill px-5 py-3 fw-semibold border-2" 
+                   style="border-color: #8CBF1C; color: #8CBF1C;">
+                   More Articles ←
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="text-center" style="position: relative; z-index: 2; background: #0f0a1a; padding-top: 80px; padding-bottom: 40px;">
+      <div class="container position-relative">
+        <div style="position: absolute; top: -40px; left: 50%; transform: translateX(-50%); width: 120px; height: 4px; background: linear-gradient(90deg, transparent, #8CBF1C, transparent); border-radius: 2px;"></div>
+      </div>
+
+      <div class="container">
+        <div class="d-flex justify-content-center gap-5 mb-4">
+          <a href="https://github.com/Aswaad-Cyber" target="_blank" class="text-white fs-3 opacity-75 hover-opacity-100"><i class="bi bi-github"></i></a>
+          <a href="https://x.com/Aswaad3.0" target="_blank" class="text-white fs-3 opacity-75 hover-opacity-100"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.linkedin.com/in/miqdad-ajijola-2093843a2" target="_blank" class="text-white fs-3 opacity-75 hover-opacity-100"><i class="bi bi-linkedin"></i></a>
+          <a href="https://discord.gg/aswaad3.0" target="_blank" class="text-white fs-3 opacity-75 hover-opacity-100"><i class="bi bi-discord"></i></a>
+          <a href="mailto:miqdadajijola@gmail.com" class="text-white fs-3 opacity-75 hover-opacity-100"><i class="bi bi-envelope"></i></a>
+        </div>
+        <p class="text-white opacity-60 small mb-0">© 2025 BuildWithAswaad. Built with passion and React.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 180, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#ffffff" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.5, "random": true },
+        "size": { "value": 3, "random": true },
+        "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.2, "width": 1 },
+        "move": { "enable": true, "speed": 6, "direction": "none", "random": false, "straight": false, "out_mode": "out" }
+      },
+      "interactivity": {
+        "detect_on": "window",
+        "events": {
+          "onhover": { "enable": true, "mode": "repulse" },
+          "onclick": { "enable": true, "mode": "push" },
+          "resize": true
+        }
+      },
+      "retina_detect": true
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
